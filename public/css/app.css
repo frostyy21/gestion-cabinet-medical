@@ -1,0 +1,93 @@
+body {
+  background: #f4f6f9;
+  color: #111827;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.navbar {
+  background: #0f172a !important;
+  padding: 0.85rem 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.navbar .nav-link {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+  margin: 0 0.25rem;
+  transition: color 0.15s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #ffffff;
+}
+
+.navbar .nav-link.active {
+  border-bottom: 2px solid #ffffff;
+}
+
+.card {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.tache {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tache:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.btn-primary {
+  background: #0f172a;
+  border-color: #0f172a;
+}
+
+.btn-primary:hover {
+  background: #1e293b;
+  border-color: #1e293b;
+}
+
+.btn-outline-primary {
+  color: #0f172a;
+  border-color: #0f172a;
+}
+
+.btn-outline-primary:hover {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.table thead th {
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.4px;
+}
+
+.table tbody tr:hover {
+  background-color: #f1f5f9;
+}
+
+.formulaire {
+  max-width: 420px;
+}
+
+main {
+  animation: apparition 0.25s ease;
+}
+
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
