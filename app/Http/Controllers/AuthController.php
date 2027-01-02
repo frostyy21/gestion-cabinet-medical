@@ -3,36 +3,18 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\{Auth, Hash, Mail, Password};
+use Illuminate\Support\Facades\{Auth, Hash, Password};
 
 class AuthController extends Controller
 {
     public function login(Request $r)
     {
         $c = $r->validate(['email' => 'required|email', 'password' => 'required']);
-        if (!Auth::validate($c)) {
+
+        if (!Auth::attempt($c)) {
             return back()->withErrors('Identifiants incorrects.');
         }
 
-        $user = Auth::getProvider()->retrieveByCredentials($c);
-        $code = random_int(100000, 999999);
-        session(['2fa' => ['id' => $user->id, 'code' => Hash::make($code), 'exp' => now()->addMinutes(10)->timestamp]]);
-        Mail::raw("Votre code : $code", fn($m) => $m->to($user->email)->subject('Code de connexion'));
-
-        return redirect()->route('2fa');
-    }
-
-    public function verify(Request $r)
-    {
-        $r->validate(['code' => 'required|digits:6']);
-        $d = session('2fa');
-
-        if (!$d || now()->timestamp > $d['exp'] || !Hash::check($r->code, $d['code'])) {
-            return back()->withErrors('Code invalide ou expiré.');
-        }
-
-        Auth::loginUsingId($d['id']);
-        session()->forget('2fa');
         $r->session()->regenerate();
 
         return redirect()->route('dashboard');
