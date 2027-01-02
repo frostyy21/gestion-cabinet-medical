@@ -23,6 +23,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::view('/tableau-de-bord', 'dashboard')->name('dashboard');
+    Route::get('/creneaux-disponibles', [CrudController::class, 'creneaux'])->name('creneaux');
 
     $droits = [
         'role:admin,secretaire,medecin' => ['rendez-vous', 'patients'],

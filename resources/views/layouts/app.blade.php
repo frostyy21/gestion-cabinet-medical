@@ -22,20 +22,38 @@
           <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Tableau de bord</a>
           </li>
-          @php
-          $liens = ['rendez-vous' => 'Rendez-vous', 'patients' => 'Patients'];
-          if (auth()->user()->role !== 'medecin') {
-          $liens += ['medecins' => 'Médecins', 'disponibilites' => 'Disponibilités'];
-          }
-          if (auth()->user()->role !== 'secretaire') {
-          $liens += ['consultations' => 'Consultations', 'medicaments' => 'Médicaments', 'ordonnances' => 'Ordonnances', 'details' => 'Lignes'];
-          }
-          @endphp
-          @foreach($liens as $r => $nom)
           <li class="nav-item">
-            <a class="nav-link {{ request()->routeIs($r.'.*') ? 'active' : '' }}" href="{{ route($r.'.index') }}">{{ $nom }}</a>
+            <a class="nav-link {{ request()->routeIs('rendez-vous.*') ? 'active' : '' }}" href="{{ route('rendez-vous.index') }}">Rendez-vous</a>
           </li>
-          @endforeach
+          <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('patients.*') ? 'active' : '' }}" href="{{ route('patients.index') }}">Patients</a>
+          </li>
+
+          @if (auth()->user()->role !== 'medecin')
+          <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('medecins.*') ? 'active' : '' }}" href="{{ route('medecins.index') }}">Médecins</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('disponibilites.*') ? 'active' : '' }}" href="{{ route('disponibilites.index') }}">Disponibilités</a>
+          </li>
+          @endif
+
+          @if (auth()->user()->role !== 'secretaire')
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle {{ request()->routeIs('consultations.*', 'medicaments.*', 'ordonnances.*', 'details.*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Dossier médical
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item {{ request()->routeIs('consultations.*') ? 'active' : '' }}" href="{{ route('consultations.index') }}">Consultations</a></li>
+              <li><a class="dropdown-item {{ request()->routeIs('ordonnances.*') ? 'active' : '' }}" href="{{ route('ordonnances.index') }}">Ordonnances</a></li>
+              <li><a class="dropdown-item {{ request()->routeIs('details.*') ? 'active' : '' }}" href="{{ route('details.index') }}">Lignes d'ordonnance</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item {{ request()->routeIs('medicaments.*') ? 'active' : '' }}" href="{{ route('medicaments.index') }}">Médicaments</a></li>
+            </ul>
+          </li>
+          @endif
           @endauth
         </ul>
         <div class="d-flex">
